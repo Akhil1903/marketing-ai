@@ -1,7 +1,27 @@
 from llama_cpp import Llama
 
 # Path to your downloaded model
+MODEL_URL = "https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf?download=true"
 MODEL_PATH = "Phi-3.5-mini-instruct-Q4_K_M.gguf"
+
+
+def download_model(url, path):
+    if os.path.exists(path):
+        print("Model already exists, skipping download.")
+        return
+
+    print("Downloading model...")
+    with requests.get(url, stream=True) as r:
+        r.raise_for_status()
+        with open(path, "wb") as f:
+            for chunk in r.iter_content(chunk_size=8192):
+                if chunk:
+                    f.write(chunk)
+
+    print("Download completed.")
+
+
+download_model(MODEL_URL, MODEL_PATH)
 
 class LLM:
     def __init__(self):
