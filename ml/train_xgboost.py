@@ -8,6 +8,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 from xgboost import XGBRegressor
 
+
+
+import numpy as np
+
+
+
 from features import build_preprocessor
 
 DATA_PATH = "data/amazon_sales.csv"
@@ -57,7 +63,7 @@ def main():
 
         preds = pipeline.predict(X_test)
 
-        rmse = mean_squared_error(y_test, preds, squared=False)
+        rmse = np.sqrt(mean_squared_error(y_test, preds))
         mae = mean_absolute_error(y_test, preds)
         r2 = r2_score(y_test, preds)
 
