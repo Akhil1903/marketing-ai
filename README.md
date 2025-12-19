@@ -201,10 +201,11 @@ Predicts the optimal discount percentage for a product.
 }
 ```
 **Response Example:**
+```json
 {
   "predicted_discount_percentage": 32.87
 }
-
+```
 ### `/answer_question`
 
 **Method:** POST  
@@ -217,12 +218,14 @@ Answers product-related queries using RAG + LLM.
 }
 ```
 **Response Example:**
+```json
 {
   "answer": "Based on the reviews, the product appears suitable for frequent use..."
 }
+```
 
 Project Structure
-
+```text
 marketing-ai/
 ├── Dockerfile
 ├── requirements.txt
@@ -234,7 +237,7 @@ marketing-ai/
 ├── monitoring/
 ├── tests/
 └── data/
-
+```
 Running the Project
 Local Execution
 
