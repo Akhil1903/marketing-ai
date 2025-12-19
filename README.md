@@ -240,27 +240,27 @@ marketing-ai/
 ```
 Running the Project
 Local Execution
-
+```
 pip install -r requirements.txt
 uvicorn api.main:app --reload
-
+```
 Access the Swagger UI:
-
+```
 http://localhost:8000/docs
-
+```
 Docker Deployment
 
 Build the image:
-
+```
 docker build -t marketing-ai .
-
+```
 
 Run the container:
-
+```
 docker run -p 8000:8000 marketing-ai
-
+```
 Technologies Used
-
+```text
 Python
 FastAPI
 Scikit-learn
@@ -273,6 +273,6 @@ PyTorch
 Docker
 Pytest
 Locust
-
+```
 
 
